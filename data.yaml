@@ -1,0 +1,12 @@
+# Contoh data.yaml untuk dataset D-Fire (format YOLO).
+# Di Google Colab, file ini dibuat OTOMATIS oleh notebook dengan path yang benar.
+# Urutan kelas HARUS sama dengan nomor kelas di file label (.txt).
+# D-Fire resmi: 0 = smoke, 1 = fire. Verifikasi di notebook (sel visualisasi label).
+path: /content/datasets/dfire
+train: train/images
+val: val/images
+test: test/images
+nc: 2
+names:
+  0: smoke
+  1: fire
