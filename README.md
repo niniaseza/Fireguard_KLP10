@@ -4,9 +4,9 @@
 
 FireGuard adalah aplikasi *computer vision* untuk mendeteksi **api (fire)** dan **asap (smoke)** pada gambar, video unggahan, dan kamera langsung dari browser HP. Model yang dipakai adalah **YOLOv8s** (Ultralytics) yang di-*fine-tune* dengan dataset **D-Fire**. Antarmukanya dibuat dengan **Streamlit** dan pemrosesan gambar dengan **OpenCV**.
 
-🌐 **Demo online:** _isi dengan alamat Streamlit, contoh `https://namaapp.streamlit.app`_
+🌐 **Demo online:** (https://fireguardklp10.streamlit.app/)
 
-> **Keterbatasan penting.** Model tidak dijamin mendeteksi semua api, terutama api kecil (misalnya api korek), api yang jauh, atau kondisi gelap dan silau. Model juga bisa salah mendeteksi (lampu, matahari terbenam, kabut). Proyek ini untuk pembelajaran, **bukan** pengganti alarm kebakaran.
+> **Keterbatasan penting.** Model tidak dijamin mendeteksi semua api, terutama api kecil (misalnya api korek), api yang jauh, atau kondisi gelap dan silau. Model juga bisa salah mendeteksi (lampu, matahari terbenam, kabut). 
 
 ---
 
@@ -23,7 +23,6 @@ FireGuard adalah aplikasi *computer vision* untuk mendeteksi **api (fire)** dan 
 9. [Deploy ke Streamlit Community Cloud](#9-deploy-ke-streamlit-community-cloud)
 10. [Kamera HP](#10-kamera-hp-kamera-langsung)
 11. [Pemecahan masalah](#11-pemecahan-masalah)
-12. [Lisensi dan catatan](#12-lisensi-dan-catatan)
 
 ---
 
@@ -48,7 +47,7 @@ Dataset: **D-Fire**, sekitar 21 ribu gambar berlabel api dan asap (format YOLO),
 | GitHub resmi | `gaia-solutions-on-demand/DFireDataset` |
 | Kaggle (dipakai di notebook) | `sayedgamal99/smoke-fire-detection-yolo` |
 
-Dataset tidak dilabel manual oleh tim. Label sudah disediakan oleh D-Fire, lalu diverifikasi secara visual di notebook dan dihitung jumlah objek per kelasnya. Jika dataset tidak punya split `val`, notebook membuatnya dari 15% data `train` (seed 42).
+Dataset tidak kami label secara. Label sudah disediakan oleh D-Fire, lalu diverifikasi secara visual di notebook dan dihitung jumlah objek per kelasnya.
 
 Format label: tiap gambar punya file `.txt` berisi baris `kelas x_center y_center lebar tinggi` (nilai 0 sampai 1).
 
@@ -144,7 +143,7 @@ Instalasi pertama cukup lama karena mengunduh PyTorch.
 
 ## 7. Melatih model di Google Colab
 
-1. Buka `notebooks/FireGuard_Training_YOLOv8.ipynb` di [Google Colab](https://colab.research.google.com) (*File > Upload notebook*).
+1. Buka `notebooks/FireGuard_Training_YOLOv8.ipynb` di https://colab.research.google.com/drive/1FcNIDcBPSy0Y2nCnb3Gk9AJjA0Wm8bWB.
 2. Pilih GPU: *Runtime > Change runtime type > T4 GPU*.
 3. Siapkan dataset (pilih **salah satu**):
    - **Kaggle** (disarankan): dataset `sayedgamal99/smoke-fire-detection-yolo`. Buat token API di Kaggle (*Settings > API > Create New Token*), lalu unggah `kaggle.json` saat diminta notebook.
@@ -204,6 +203,3 @@ Kamera ada di HP, bukan di server, jadi aplikasi memakai `streamlit-webrtc` (buk
 | `ImportError: libGL.so.1` (Linux) | `sudo apt install libgl1`. Di Streamlit Cloud sudah ditangani oleh `packages.txt`. |
 | Api kecil tidak terdeteksi | Wajar, karena D-Fire didominasi api dan asap berukuran lebih besar. Dekatkan kamera atau turunkan ambang confidence (risiko salah deteksi naik). |
 
-## 12. Lisensi dan catatan
-
-Ultralytics YOLOv8 berlisensi AGPL-3.0. Periksa lisensi dataset dan perangkat lunak sebelum dipakai di luar keperluan tugas. Jika memakai D-Fire dalam laporan, rujuk repositori resminya (`gaia-solutions-on-demand/DFireDataset`) dan sitasi penulisnya.
